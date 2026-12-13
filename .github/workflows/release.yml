@@ -41,10 +41,15 @@ jobs:
           docker build --tag "$image:$GITHUB_SHA" .
           echo "image=$image" >> "$GITHUB_OUTPUT"
 
-      - name: Refuse to ship an image that cannot verify the published feed
+      # On a copy, because the published feed may predate a parser change in this commit.
+      - name: Refuse to ship an image that cannot derive and verify the published log
         env:
           IMAGE: ${{ steps.build.outputs.image }}
-        run: docker run --rm --volume "$PWD/data:/data:ro" "$IMAGE:$GITHUB_SHA" verify /data
+        run: |
+          cp --recursive data scratch
+          chmod --recursive a+rwX scratch
+          docker run --rm --volume "$PWD/scratch:/data" "$IMAGE:$GITHUB_SHA" extract /data
+          docker run --rm --volume "$PWD/scratch:/data" "$IMAGE:$GITHUB_SHA" verify /data
 
       - name: Push
         id: push

@@ -1,7 +1,6 @@
 # verifiable-feeds
 
 [![snapshot](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/snapshot.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/snapshot.yml)
-[![verify](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/verify.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/verify.yml)
 [![ci](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/ci.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/ci.yml)
 [![release](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/release.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/release.yml)
 
@@ -37,7 +36,7 @@ flowchart LR
 4. **Derive.** A parser per source turns bodies into observations. One is emitted when a value
    first appears or changes, and it names the capture it came from. The feed is a pure function
    of the log, so it is recomputed, never edited.
-5. **Verify.** After every snapshot a separate job re-reads the published branch from scratch:
+5. **Verify.** In every snapshot run a second job, on its own VM, re-reads the published branch:
    chain, body hashes, feed, signatures. It then tampers with two copies and requires its own
    refusal, because a check that cannot fail proves nothing.
 
@@ -45,10 +44,10 @@ flowchart LR
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| [`snapshot`](.github/workflows/snapshot.yml) | every 30 minutes | capture, attest, derive, publish; fails last if a source failed or did not parse |
-| [`verify`](.github/workflows/verify.yml) | after each snapshot | checks the published branch read-only, then proves it still refuses tampering |
+| [`snapshot`](.github/workflows/snapshot.yml) | every 30 minutes, and when parser code changes | capture, attest, derive, publish; fails last if a source failed or did not parse |
+| [`verify`](.github/workflows/verify.yml) | second job of every snapshot run; by hand for any data branch | checks the published branch read-only, then proves it still refuses tampering |
 | [`ci`](.github/workflows/ci.yml) | push, pull request | ruff, mypy `--strict`, pytest, actionlint |
-| [`release`](.github/workflows/release.yml) | push to `main` | builds the image, runs it against the published feed, pushes it, attests its digest |
+| [`release`](.github/workflows/release.yml) | push to `main` | builds the image, has it derive and verify the published log, pushes it, attests its digest |
 
 A snapshot run takes about 15 seconds. The first batch was witnessed by the transparency log
 1.4 seconds after its last fetch.
@@ -122,6 +121,8 @@ Each line is one requirement. Tests are named for the requirement they check.
 - If a batch was not signed by this repository's snapshot workflow on `main` on a GitHub-hosted
   runner, or was witnessed more than 10 minutes after its last fetch, then verify shall fail.
 - When verify has passed, the workflow shall require it to refuse two tampered copies.
+- When parser code changes on `main`, the workflow shall take a snapshot, so the published feed is
+  the one the new code derives.
 
 ## Decisions
 

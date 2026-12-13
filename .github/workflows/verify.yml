@@ -1,9 +1,13 @@
 name: verify
+run-name: verify ${{ inputs.ref }}
 
 on:
-  workflow_run:
-    workflows: [snapshot]
-    types: [completed]
+  # Every snapshot run calls this as its second job, at the commit that derived the feed.
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: data
   workflow_dispatch:
     inputs:
       ref:
@@ -29,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref || 'data' }}
+          ref: ${{ inputs.ref }}
           path: data
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

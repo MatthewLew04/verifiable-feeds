@@ -4,6 +4,10 @@ on:
   schedule:
     # Off the hour: GitHub delays scheduled runs most at :00.
     - cron: "7,37 * * * *"
+  # A parser change takes effect at once: the feed is re-derived by the code that is now on main.
+  push:
+    branches: [main]
+    paths: ["src/vfeeds/**"]
   workflow_dispatch:
 
 permissions: {}
@@ -76,3 +80,11 @@ jobs:
       # Last, so a failed source turns the run red without losing what was captured.
       - name: Fail if a source failed or did not parse
         run: uv run --no-sync vfeeds health data
+
+  # A second VM with read-only permissions, at the same commit that derived the feed.
+  verify:
+    needs: snapshot
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verify.yml
