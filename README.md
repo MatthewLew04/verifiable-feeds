@@ -86,6 +86,20 @@ It does not prove these.
   log. A consumer detects that by keeping the last head it verified.
 - **That the source was right.** A wrong number, faithfully captured, is still wrong.
 
+## What tampering looks like
+
+Three branches each hold a copy of the published data with one change. `verify` refuses each for
+its own reason.
+
+| Branch | The one change | Refused because |
+|---|---|---|
+| [`demo/tampered-body`](https://github.com/MatthewLew04/verifiable-feeds/tree/demo/tampered-body) | the stored climate report says the high was 65, not 56 | [the body does not match its hash](https://github.com/MatthewLew04/verifiable-feeds/actions/runs/49178736014) |
+| [`demo/edited-feed`](https://github.com/MatthewLew04/verifiable-feeds/tree/demo/edited-feed) | the feed row says 65; the log and bodies are untouched | [the feed is not what the log derives](https://github.com/MatthewLew04/verifiable-feeds/actions/runs/49178742768) |
+| [`demo/backdated-record`](https://github.com/MatthewLew04/verifiable-feeds/tree/demo/backdated-record) | the newest record's fetch time is an hour earlier | [no valid attestation covers those bytes](https://github.com/MatthewLew04/verifiable-feeds/actions/runs/49178749256) |
+
+The third is the case a hash chain cannot catch: the newest record has no successor to commit to
+it. The batch signature covers it.
+
 ## Verify it yourself
 
 Needs [`uv`](https://docs.astral.sh/uv/) and a logged-in [`gh`](https://cli.github.com/).
