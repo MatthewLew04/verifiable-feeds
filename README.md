@@ -49,7 +49,8 @@ flowchart LR
 | [`ci`](.github/workflows/ci.yml) | push, pull request | ruff, mypy `--strict`, pytest, actionlint |
 | [`release`](.github/workflows/release.yml) | push to `main` | builds the image, has it derive and verify the published log, pushes it, attests its digest |
 
-A snapshot run takes about 15 seconds. The first batch was witnessed by the transparency log
+The first runs took under a minute each: about 20 seconds to capture, sign and publish, then
+about 25 for the second job to verify. The first batch was witnessed by the transparency log
 1.4 seconds after its last fetch.
 
 ## Sources
