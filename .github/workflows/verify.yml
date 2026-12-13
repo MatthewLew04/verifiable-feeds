@@ -1,0 +1,40 @@
+name: verify
+
+on:
+  workflow_run:
+    workflows: [snapshot]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Data branch to verify
+        default: data
+
+# Read-only, in a fresh VM: the verifier shares nothing with the writer but the public branch.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || 'data' }}
+          path: data
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+      - run: uv sync --locked --no-dev
+
+      - name: Verify the log, the feed and the newest attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run --no-sync vfeeds verify data --attestations "$GITHUB_REPOSITORY" 2>&1 \
+            | tee -a "$GITHUB_STEP_SUMMARY"
