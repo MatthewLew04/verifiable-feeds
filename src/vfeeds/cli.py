@@ -36,12 +36,10 @@ def verify(data: Path) -> tuple[list[log.Capture], list[feed.Observation]]:
 
 
 def verify_attestations(data: Path, records: list[log.Capture], repo: str, last: int) -> int:
-    files = log.batches(data)
-    starts = [int(batch.stem) for batch in files] + [len(records)]
-    recent = list(zip(files, starts, starts[1:], strict=True))[-last:]
-    for batch, start, end in recent:
-        attest.check(batch, records[start:end], repo)
-    return len(recent)
+    newest = log.by_batch(data, records)[-last:]
+    for batch, held in newest:
+        attest.check(batch, held, repo)
+    return len(newest)
 
 
 def main() -> None:

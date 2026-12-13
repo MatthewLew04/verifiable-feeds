@@ -10,7 +10,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 from support import fetched, quakes, run
 
-from vfeeds import cli, feed, log
+from vfeeds import attest, cli, feed, log
 
 
 @pytest.fixture(scope="module")
@@ -82,3 +82,22 @@ def test_if_verify_fails_then_the_command_shall_exit_nonzero_and_name_the_item(
 
     assert str(exit.value).startswith("TAMPERED 0000000")
     assert f"body {blob.name} does not match its hash" in str(exit.value)
+
+
+def test_where_attestations_are_checked_verify_shall_check_the_newest_batches_each_with_its_own_records(  # noqa: E501
+    published: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checked: list[tuple[str, list[int], str]] = []
+    monkeypatch.setattr(
+        attest,
+        "check",
+        lambda batch, held, repo: checked.append((batch.name, [r.seq for r in held], repo)),
+    )
+
+    count = cli.verify_attestations(published, log.load(published), "owner/repo", last=2)
+
+    assert count == 2
+    assert checked == [
+        ("00000002.jsonl", [2, 3], "owner/repo"),
+        ("00000004.jsonl", [4], "owner/repo"),
+    ]

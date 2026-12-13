@@ -160,6 +160,13 @@ def _check_body(data: Path, record: Capture, where: str) -> None:
         raise Tampered(f"{where}: body {digest} does not match its hash")
 
 
+def by_batch(data: Path, records: list[Capture]) -> list[tuple[Path, list[Capture]]]:
+    """Pair each batch file with the records it holds. `records` is what load() returned."""
+    files = batches(data)
+    ends = [int(batch.stem) for batch in files[1:]] + [len(records)]
+    return [(batch, records[int(batch.stem) : end]) for batch, end in zip(files, ends, strict=True)]
+
+
 def bodies(data: Path, records: list[Capture]) -> Iterator[tuple[Capture, bytes | None]]:
     for record in records:
         if record.body_sha256 is None:

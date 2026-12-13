@@ -13,6 +13,11 @@ concurrency:
   group: snapshot
   cancel-in-progress: false
 
+# bash by name: GitHub's unnamed default omits pipefail, which hides a failure behind a pipe.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   snapshot:
     runs-on: ubuntu-24.04

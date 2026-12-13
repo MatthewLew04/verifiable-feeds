@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# bash by name: GitHub's unnamed default omits pipefail, which hides a failure behind a pipe.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -38,3 +43,28 @@ jobs:
         run: |
           uv run --no-sync vfeeds verify data --attestations "$GITHUB_REPOSITORY" 2>&1 \
             | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # A check that cannot fail proves nothing. Change one byte in a copy and require a refusal:
+      # first a body (caught by its hash), then the head record (caught only by its attestation).
+      - name: Prove the verifier still refuses a tampered copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          refuses() {
+            if uv run --no-sync vfeeds verify "$1" --attestations "$GITHUB_REPOSITORY" > refusal.txt 2>&1
+            then
+              echo "::error::verify accepted $1"
+              exit 1
+            fi
+            grep --fixed-strings "$2" refusal.txt
+          }
+
+          cp --recursive data tampered-body
+          body="$(find tampered-body/blobs -type f | sort | head --lines 1)"
+          echo "x" >> "$body"
+          refuses tampered-body "does not match its hash"
+
+          cp --recursive data tampered-head
+          head="$(find tampered-head/log -name '*.jsonl' | sort | tail --lines 1)"
+          sed --in-place '$ s/"elapsed_ms":/"elapsed_ms":1/' "$head"
+          refuses tampered-head "attestation rejected"
