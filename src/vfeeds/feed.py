@@ -80,24 +80,29 @@ def parse_observation(body: bytes) -> list[Reading]:
 
 
 _SUMMARY_DATE = re.compile(r"CLIMATE SUMMARY FOR ([A-Z]+ \d{1,2} \d{4})\.\.\.")
+# The afternoon issue reports TODAY so far; the issue of the next morning reports YESTERDAY in full.
+_ISSUES = {"TODAY": "preliminary", "YESTERDAY": "final"}
+_TEMPERATURES = re.compile(r"^TEMPERATURE \(F\) *\n +(TODAY|YESTERDAY) *\n", re.MULTILINE)
 
 
 def parse_climate_report(body: bytes) -> list[Reading]:
     text = _text(json.loads(body)["productText"])
     summary = _SUMMARY_DATE.search(text)
-    if summary is None:
-        raise ValueError("no summary date")
+    section = _TEMPERATURES.search(text)
+    if summary is None or section is None:
+        raise ValueError("no summary date or no temperature section")
     day = datetime.strptime(summary[1], "%B %d %Y").date().isoformat()
-    temperatures = text[text.index("TEMPERATURE (F)") :]
+    issue = _ISSUES[section[1]]
+    rows = text[section.end() :]
     return [
-        Reading("nws.nyc.daily_high_f", day, _temperature("MAXIMUM", temperatures)),
-        Reading("nws.nyc.daily_low_f", day, _temperature("MINIMUM", temperatures)),
+        Reading(f"nws.nyc.high_f.{issue}", day, _temperature("MAXIMUM", rows)),
+        Reading(f"nws.nyc.low_f.{issue}", day, _temperature("MINIMUM", rows)),
     ]
 
 
-def _temperature(row: str, section: str) -> float | None:
+def _temperature(row: str, rows: str) -> float | None:
     # A trailing R marks a record; MM marks a missing value.
-    match = re.search(rf"^ +{row} +(-?\d+|MM)R?(?: |$)", section, re.MULTILINE)
+    match = re.search(rf"^ +{row} +(-?\d+|MM)R?(?: |$)", rows, re.MULTILINE)
     if match is None:
         raise ValueError(f"no {row} row")
     return None if match[1] == "MM" else int(match[1])

@@ -110,10 +110,21 @@ def test_the_observation_parser_shall_read_the_temperature_and_its_time_from_a_c
 CLIMATE_REPORT = captured("nws-nyc-climate-report/2-3aec4c12eb63")
 
 
-def test_the_climate_parser_shall_read_the_daily_high_and_low_from_a_captured_body() -> None:
+def test_when_the_report_covers_today_the_climate_parser_shall_read_preliminary_values() -> None:
     assert feed.parse_climate_report(CLIMATE_REPORT) == [
-        feed.Reading("nws.nyc.daily_high_f", "2026-12-13", 56),
-        feed.Reading("nws.nyc.daily_low_f", "2026-12-13", 41),
+        feed.Reading("nws.nyc.high_f.preliminary", "2026-12-13", 56),
+        feed.Reading("nws.nyc.low_f.preliminary", "2026-12-13", 41),
+    ]
+
+
+def test_when_the_report_covers_yesterday_the_climate_parser_shall_read_final_values() -> None:
+    """Built from the afternoon issue: no morning issue had been captured when this was written."""
+    assert b"\\n TODAY " in CLIMATE_REPORT
+    report = CLIMATE_REPORT.replace(b"\\n TODAY ", b"\\n YESTERDAY ")
+
+    assert [reading.feed for reading in feed.parse_climate_report(report)] == [
+        "nws.nyc.high_f.final",
+        "nws.nyc.low_f.final",
     ]
 
 
@@ -130,11 +141,17 @@ def test_the_climate_parser_shall_read_missing_record_and_negative_values(
     assert feed.parse_climate_report(report)[0].value == high
 
 
-def test_if_the_climate_report_has_no_temperature_row_then_the_parser_shall_raise() -> None:
-    report = CLIMATE_REPORT.replace(b"MAXIMUM         56 ", b"MAXIMUM         5.6")
+@pytest.mark.parametrize(
+    ("served", "changed"),
+    [(b"MAXIMUM         56 ", b"MAXIMUM         5.6"), (b"\\n TODAY ", b"\\n TOMORROW ")],
+)
+def test_if_the_climate_report_layout_is_not_the_known_one_then_the_parser_shall_raise(
+    served: bytes, changed: bytes
+) -> None:
+    assert served in CLIMATE_REPORT
 
-    with pytest.raises(ValueError, match="no MAXIMUM row"):
-        feed.parse_climate_report(report)
+    with pytest.raises(ValueError):
+        feed.parse_climate_report(CLIMATE_REPORT.replace(served, changed))
 
 
 def test_the_executive_order_parser_shall_read_the_count_from_a_captured_body() -> None:
