@@ -67,4 +67,4 @@ jobs:
           cp --recursive data tampered-head
           head="$(find tampered-head/log -name '*.jsonl' | sort | tail --lines 1)"
           sed --in-place '$ s/"elapsed_ms":/"elapsed_ms":1/' "$head"
-          refuses tampered-head "attestation rejected"
+          refuses tampered-head "no valid attestation"

@@ -67,7 +67,10 @@ def main() -> None:
             print(f"feed: {len(observations)} observations, identical to what the log derives")
             if args.attestations:
                 checked = verify_attestations(args.data, records, args.attestations, args.last)
-                print(f"attestations: newest {checked} batches signed by the snapshot workflow")
+                total = len(log.batches(args.data))
+                print(
+                    f"attestations: the newest {checked} of {total} batches are signed and timely"
+                )
     except log.Tampered as error:
         sys.exit(f"TAMPERED {error}")
 

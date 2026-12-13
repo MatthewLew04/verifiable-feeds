@@ -56,6 +56,8 @@ def check(batch: Path, records: list[Capture], repo: str) -> None:
     )  # fmt: skip
     if result.returncode != 0:
         reason = (result.stderr.strip() or "no output").splitlines()[-1]
-        raise Tampered(f"{batch.name}: attestation rejected: {reason}")
+        raise Tampered(
+            f"{batch.name}: no valid attestation of these bytes by the snapshot workflow ({reason})"
+        )
     last_fetch = max(datetime.fromisoformat(record.fetched_at) for record in records)
     check_lag(batch.name, witnessed_at(result.stdout), last_fetch)
