@@ -36,7 +36,10 @@ def check_lag(batch: str, witnessed: datetime, last_fetch: datetime) -> None:
 
 def check(batch: Path, records: list[Capture], repo: str) -> None:
     """Raise Tampered unless this repository's snapshot workflow signed exactly this batch,
-    on main, close to the time its records claim."""
+    on main, on a GitHub-hosted runner, close to the time its records claim.
+
+    A self-hosted runner is a machine its owner controls, so its word about a fetch is the
+    owner's word."""
     result = subprocess.run(
         [
             "gh", "attestation", "verify", str(batch),
@@ -44,6 +47,7 @@ def check(batch: Path, records: list[Capture], repo: str) -> None:
             "--repo", repo,
             "--signer-workflow", f"{repo}/{SIGNER_WORKFLOW}",
             "--source-ref", "refs/heads/main",
+            "--deny-self-hosted-runners",
             "--format", "json",
         ],
         capture_output=True,

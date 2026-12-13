@@ -17,7 +17,8 @@ def test_witnessed_at_shall_be_the_earliest_signed_timestamp() -> None:
             {
                 "verificationResult": {
                     "verifiedTimestamps": [
-                        {"type": "Tlog", "timestamp": "2026-12-13T23:07:41Z"},
+                        # The CLI prints the verifier's local offset, as in the first real run.
+                        {"type": "Tlog", "timestamp": "2026-12-13T18:07:41-05:00"},
                         {"type": "TimestampAuthority", "timestamp": "2026-12-13T23:07:40Z"},
                     ]
                 }
