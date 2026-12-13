@@ -58,7 +58,7 @@ All four are U.S. government APIs that publish public-domain data for programs t
 
 | Source | Feed | Why it is here |
 |---|---|---|
-| NWS Daily Climate Report, Central Park | `nws.nyc.high_f.final`, `nws.nyc.high_f.preliminary`, and the same for `low_f` | Kalshi [states](https://help.kalshi.com/markets/popular-markets/weather-markets) that its daily temperature markets settle on the final issue of this report |
+| NWS Daily Climate Report, Central Park | `nws.nyc.high_f.final`, `nws.nyc.high_f.preliminary`, and the same for `low_f` | Kalshi's [NHIGH contract terms](https://www.cftc.gov/filings/orgrules/rules042623980.pdf) name this report's Maximum row, under Temperature and Yesterday, as the source for New York's daily high. A [November 2026 filing](https://www.cftc.gov/filings/ptc/ptc11132652329.pdf) for a related contract lists The Weather Company first and the NWS second |
 | NWS latest observation, station KNYC | `nws.knyc.temperature_c` | the intraday reading behind that daily high |
 | USGS earthquakes, M4.5+, past day | `usgs.quake.magnitude` | magnitudes are revised after the first report, so the feed shows revisions |
 | Federal Register, executive orders signed in 2026 | `fedreg.executive_orders.signed` | a count that moves on publication days |
