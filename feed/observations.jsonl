@@ -35,3 +35,5 @@
 {"capture_seq":17,"feed":"nws.knyc.temperature_c","key":"2026-12-14T07:51:00+00:00","observed_at":"2026-12-14T10:58:25.781Z","revision":0,"value":11.7}
 {"capture_seq":18,"feed":"nws.nyc.high_f.final","key":"2026-12-13","observed_at":"2026-12-14T10:58:25.903Z","revision":0,"value":56}
 {"capture_seq":18,"feed":"nws.nyc.low_f.final","key":"2026-12-13","observed_at":"2026-12-14T10:58:25.903Z","revision":0,"value":41}
+{"capture_seq":20,"feed":"usgs.quake.magnitude","key":"us7000u642","observed_at":"2026-12-14T12:02:32.695Z","revision":0,"value":4.6}
+{"capture_seq":21,"feed":"nws.knyc.temperature_c","key":"2026-12-14T10:51:00+00:00","observed_at":"2026-12-14T12:02:32.755Z","revision":0,"value":12.8}
