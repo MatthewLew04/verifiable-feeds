@@ -1,20 +1,23 @@
 # Feed status
 
-12 captures, 23 observations, 0 unparsed bodies.
+16 captures, 26 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 3 | 0 | 2026-12-14T00:13:33.666Z | HTTP 200, 855 bytes, 295 ms |
-| nws-knyc-observation | 3 | 0 | 2026-12-14T00:13:33.236Z | HTTP 200, 4409 bytes, 88 ms |
-| nws-nyc-climate-report | 3 | 0 | 2026-12-14T00:13:33.371Z | HTTP 200, 4778 bytes, 134 ms |
-| usgs-quakes-m45-day | 3 | 0 | 2026-12-14T00:13:33.148Z | HTTP 200, 12999 bytes, 55 ms |
+| fedreg-executive-orders-2026 | 4 | 0 | 2026-12-14T02:33:00.641Z | HTTP 200, 855 bytes, 258 ms |
+| nws-knyc-observation | 4 | 0 | 2026-12-14T02:33:00.255Z | HTTP 200, 4661 bytes, 85 ms |
+| nws-nyc-climate-report | 4 | 0 | 2026-12-14T02:33:00.383Z | HTTP 200, 4778 bytes, 128 ms |
+| usgs-quakes-m45-day | 4 | 0 | 2026-12-14T02:33:00.170Z | HTTP 200, 12289 bytes, 46 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.knyc.temperature_c | 2026-12-14T01:51:00+00:00 | 11.7 | 0 | 13 | 2026-12-14T02:33:00.255Z |
+| usgs.quake.magnitude | us7000u5y4 | 4.6 | 0 | 12 | 2026-12-14T02:33:00.170Z |
+| usgs.quake.magnitude | us7000u62m | 5.2 | 0 | 12 | 2026-12-14T02:33:00.170Z |
 | nws.knyc.temperature_c | 2026-12-13T22:51:00+00:00 | 11.7 | 0 | 9 | 2026-12-14T00:13:33.236Z |
 | usgs.quake.magnitude | us7000u61x | 4.6 | 0 | 8 | 2026-12-14T00:13:33.148Z |
 | fedreg.executive_orders.signed | 2026 | 71 | 0 | 3 | 2026-12-13T23:14:22.590Z |
@@ -32,6 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | usgs.quake.magnitude | us7000u609 | 4.6 | 0 | 0 | 2026-12-13T23:14:22.162Z |
 | usgs.quake.magnitude | us7000u60h | 4.5 | 0 | 0 | 2026-12-13T23:14:22.162Z |
 | usgs.quake.magnitude | us7000u60k | 4.7 | 0 | 0 | 2026-12-13T23:14:22.162Z |
-| usgs.quake.magnitude | us7000u611 | 4.7 | 0 | 0 | 2026-12-13T23:14:22.162Z |
-| usgs.quake.magnitude | us7000u612 | 4.8 | 0 | 0 | 2026-12-13T23:14:22.162Z |
-| usgs.quake.magnitude | us7000u616 | 5.1 | 0 | 0 | 2026-12-13T23:14:22.162Z |
