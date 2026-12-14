@@ -8,8 +8,8 @@ Snapshots public web sources on a 30-minute schedule and publishes them as a dat
 the feed names the exact bytes a source served, and every batch of captures is signed by the
 workflow run that fetched it.
 
-> **Status, 13 December 2026.** GitHub's scheduler has not run the snapshot workflow yet. The runs
-> so far were started by hand.
+> **Status, 14 December 2026.** GitHub first ran the schedule at 10:58 UTC, almost twelve hours
+> after it was added, and scheduled runs are still irregular. Earlier runs were started by hand.
 
 The live feed is the [`data` branch](https://github.com/MatthewLew04/verifiable-feeds/tree/data).
 Its README is the current status page.
@@ -150,10 +150,13 @@ Each line is one requirement. Tests are named for the requirement they check.
 - **The feed is recomputed from the whole log on every run.** One code path, and verify can
   compare byte for byte. Cost: work grows with the log, and a parser fix rewrites derived history.
 - **A hash chain, not a Merkle tree.** Cost: checking one record means reading the log up to it.
-- **A git branch is the blob store and the log.** Free and publicly auditable. Cost: an estimated
-  1 MB of growth a day and no retention lock; a bucket with object versioning replaces it.
+- **A git branch is the blob store and the log.** Free and publicly auditable. Cost: about 1.5 MB
+  of growth a day at 48 runs (31 KB a run over the first five) and no retention lock; a bucket
+  with object versioning replaces it.
 - **GitHub's runner is the root of trust.** It makes the pipeline verifiable today with no
-  infrastructure. Cost: trust in GitHub and Sigstore, and a scheduler that is best effort.
+  infrastructure. Cost: trust in GitHub and Sigstore, and a scheduler that is best effort. Its first
+  run came almost twelve hours late, so the final climate report for 13 December was captured
+  four hours after the NWS issued it.
 - **No runtime dependencies.** The image is a pinned Python base plus `src/vfeeds`. Cost:
   `http.client` only, so HTTP/1.1.
 
