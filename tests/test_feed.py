@@ -118,13 +118,11 @@ def test_when_the_report_covers_today_the_climate_parser_shall_read_preliminary_
 
 
 def test_when_the_report_covers_yesterday_the_climate_parser_shall_read_final_values() -> None:
-    """Built from the afternoon issue: no morning issue had been captured when this was written."""
-    assert b"\\n TODAY " in CLIMATE_REPORT
-    report = CLIMATE_REPORT.replace(b"\\n TODAY ", b"\\n YESTERDAY ")
+    morning_issue = captured("nws-nyc-climate-report/18-029d595f0141")
 
-    assert [reading.feed for reading in feed.parse_climate_report(report)] == [
-        "nws.nyc.high_f.final",
-        "nws.nyc.low_f.final",
+    assert feed.parse_climate_report(morning_issue) == [
+        feed.Reading("nws.nyc.high_f.final", "2026-12-13", 56),
+        feed.Reading("nws.nyc.low_f.final", "2026-12-13", 41),
     ]
 
 
