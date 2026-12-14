@@ -4,9 +4,12 @@
 [![ci](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/ci.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/ci.yml)
 [![release](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/release.yml/badge.svg)](https://github.com/MatthewLew04/verifiable-feeds/actions/workflows/release.yml)
 
-Snapshots public web sources every 30 minutes and publishes them as a data feed. Every value in
+Snapshots public web sources on a 30-minute schedule and publishes them as a data feed. Every value in
 the feed names the exact bytes a source served, and every batch of captures is signed by the
 workflow run that fetched it.
+
+> **Status, 13 December 2026.** GitHub's scheduler has not run the snapshot workflow yet. The runs
+> so far were started by hand.
 
 The live feed is the [`data` branch](https://github.com/MatthewLew04/verifiable-feeds/tree/data).
 Its README is the current status page.
