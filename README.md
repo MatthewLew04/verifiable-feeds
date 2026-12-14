@@ -1,20 +1,23 @@
 # Feed status
 
-24 captures, 39 observations, 0 unparsed bodies.
+28 captures, 42 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 6 | 0 | 2026-12-14T12:02:33.305Z | HTTP 200, 855 bytes, 229 ms |
-| nws-knyc-observation | 6 | 0 | 2026-12-14T12:02:32.755Z | HTTP 200, 4419 bytes, 60 ms |
-| nws-nyc-climate-report | 6 | 0 | 2026-12-14T12:02:33.077Z | HTTP 200, 4736 bytes, 321 ms |
-| usgs-quakes-m45-day | 6 | 0 | 2026-12-14T12:02:32.695Z | HTTP 200, 14351 bytes, 31 ms |
+| fedreg-executive-orders-2026 | 7 | 0 | 2026-12-14T20:31:45.645Z | HTTP 200, 855 bytes, 211 ms |
+| nws-knyc-observation | 7 | 0 | 2026-12-14T20:31:45.032Z | HTTP 200, 5040 bytes, 29 ms |
+| nws-nyc-climate-report | 7 | 0 | 2026-12-14T20:31:45.434Z | HTTP 200, 4736 bytes, 401 ms |
+| usgs-quakes-m45-day | 7 | 0 | 2026-12-14T20:31:45.003Z | HTTP 200, 10831 bytes, 29 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.knyc.temperature_c | 2026-12-14T19:51:00+00:00 | 15 | 0 | 25 | 2026-12-14T20:31:45.032Z |
+| usgs.quake.magnitude | us7000u64g | 5.2 | 0 | 24 | 2026-12-14T20:31:45.003Z |
+| usgs.quake.magnitude | us7000u64m | 4.6 | 0 | 24 | 2026-12-14T20:31:45.003Z |
 | nws.knyc.temperature_c | 2026-12-14T10:51:00+00:00 | 12.8 | 0 | 21 | 2026-12-14T12:02:32.755Z |
 | usgs.quake.magnitude | us7000u642 | 4.6 | 0 | 20 | 2026-12-14T12:02:32.695Z |
 | nws.nyc.low_f.final | 2026-12-13 | 41 | 0 | 18 | 2026-12-14T10:58:25.903Z |
@@ -32,6 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | usgs.quake.magnitude | us7000u5y4 | 4.6 | 0 | 12 | 2026-12-14T02:33:00.170Z |
 | usgs.quake.magnitude | us7000u62m | 5.2 | 0 | 12 | 2026-12-14T02:33:00.170Z |
 | nws.knyc.temperature_c | 2026-12-13T22:51:00+00:00 | 11.7 | 0 | 9 | 2026-12-14T00:13:33.236Z |
-| usgs.quake.magnitude | us7000u61x | 4.6 | 0 | 8 | 2026-12-14T00:13:33.148Z |
-| fedreg.executive_orders.signed | 2026 | 71 | 0 | 3 | 2026-12-13T23:14:22.590Z |
-| nws.nyc.low_f.preliminary | 2026-12-13 | 41 | 0 | 2 | 2026-12-13T23:14:22.370Z |
