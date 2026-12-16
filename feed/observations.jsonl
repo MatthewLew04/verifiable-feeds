@@ -73,3 +73,15 @@
 {"capture_seq":34,"feed":"nws.nyc.high_f.preliminary","key":"2026-12-15","observed_at":"2026-12-16T03:54:45.156Z","revision":0,"value":65}
 {"capture_seq":34,"feed":"nws.nyc.low_f.preliminary","key":"2026-12-15","observed_at":"2026-12-16T03:54:45.156Z","revision":0,"value":61}
 {"capture_seq":35,"feed":"fedreg.executive_orders.signed","key":"2026","observed_at":"2026-12-16T03:54:45.276Z","revision":1,"value":72}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6iq","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":4.9}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6ik","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":5.2}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6ij","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":4.5}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6ih","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":4.5}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6ia","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":5}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6hu","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":4.6}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6hb","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":5.4}
+{"capture_seq":36,"feed":"usgs.quake.magnitude","key":"us7000u6h6","observed_at":"2026-12-16T15:17:24.400Z","revision":0,"value":5}
+{"capture_seq":37,"feed":"nws.knyc.temperature_c","key":"2026-12-16T13:51:00+00:00","observed_at":"2026-12-16T15:17:24.441Z","revision":0,"value":5.6}
+{"capture_seq":38,"feed":"nws.nyc.high_f.final","key":"2026-12-15","observed_at":"2026-12-16T15:17:25.312Z","revision":0,"value":65}
+{"capture_seq":38,"feed":"nws.nyc.low_f.final","key":"2026-12-15","observed_at":"2026-12-16T15:17:25.312Z","revision":0,"value":53}
+{"capture_seq":39,"feed":"fedreg.executive_orders.signed","key":"2026","observed_at":"2026-12-16T15:17:25.342Z","revision":2,"value":73}
