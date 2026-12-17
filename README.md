@@ -1,20 +1,23 @@
 # Feed status
 
-56 captures, 106 observations, 0 unparsed bodies.
+60 captures, 109 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 14 | 0 | 2026-12-17T16:53:13.232Z | HTTP 200, 855 bytes, 461 ms |
-| nws-knyc-observation | 14 | 0 | 2026-12-17T16:53:12.652Z | HTTP 200, 4717 bytes, 62 ms |
-| nws-nyc-climate-report | 14 | 0 | 2026-12-17T16:53:12.771Z | HTTP 200, 4878 bytes, 118 ms |
-| usgs-quakes-m45-day | 14 | 0 | 2026-12-17T16:53:12.590Z | HTTP 200, 7339 bytes, 112 ms |
+| fedreg-executive-orders-2026 | 15 | 0 | 2026-12-17T21:07:31.161Z | HTTP 200, 855 bytes, 43 ms |
+| nws-knyc-observation | 15 | 0 | 2026-12-17T21:07:30.818Z | HTTP 200, 4709 bytes, 153 ms |
+| nws-nyc-climate-report | 15 | 0 | 2026-12-17T21:07:31.118Z | HTTP 200, 4878 bytes, 299 ms |
+| usgs-quakes-m45-day | 15 | 0 | 2026-12-17T21:07:30.665Z | HTTP 200, 6643 bytes, 97 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.knyc.temperature_c | 2026-12-17T18:51:00+00:00 | missing at source | 0 | 57 | 2026-12-17T21:07:30.818Z |
+| usgs.quake.magnitude | us7000u6uf | 4.5 | 0 | 56 | 2026-12-17T21:07:30.665Z |
+| usgs.quake.magnitude | usd001616m | 4.8 | 0 | 56 | 2026-12-17T21:07:30.665Z |
 | nws.knyc.temperature_c | 2026-12-17T15:51:00+00:00 | 3.9 | 0 | 53 | 2026-12-17T16:53:12.652Z |
 | usgs.quake.magnitude | us7000u6s0 | 4.8 | 0 | 52 | 2026-12-17T16:53:12.590Z |
 | usgs.quake.magnitude | us7000u6t1 | 5.1 | 0 | 52 | 2026-12-17T16:53:12.590Z |
@@ -32,6 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | nws.nyc.high_f.preliminary | 2026-12-16 | 57 | 0 | 42 | 2026-12-16T22:45:13.439Z |
 | nws.knyc.temperature_c | 2026-12-16T20:51:00+00:00 | 3.9 | 0 | 41 | 2026-12-16T22:45:10.836Z |
 | usgs.quake.magnitude | us7000u6k3 | 4.8 | 0 | 40 | 2026-12-16T22:45:10.634Z |
-| usgs.quake.magnitude | us7000u6m1 | 4.9 | 0 | 40 | 2026-12-16T22:45:10.634Z |
-| usgs.quake.magnitude | us7000u6me | 5.7 | 0 | 40 | 2026-12-16T22:45:10.634Z |
-| fedreg.executive_orders.signed | 2026 | 73 | 2 | 39 | 2026-12-16T15:17:25.342Z |
