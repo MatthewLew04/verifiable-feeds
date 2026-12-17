@@ -94,3 +94,9 @@
 {"capture_seq":44,"feed":"usgs.quake.magnitude","key":"us7000u6nv","observed_at":"2026-12-17T03:11:03.739Z","revision":0,"value":4.9}
 {"capture_seq":44,"feed":"usgs.quake.magnitude","key":"us7000u6md","observed_at":"2026-12-17T03:11:03.739Z","revision":0,"value":4.6}
 {"capture_seq":45,"feed":"nws.knyc.temperature_c","key":"2026-12-17T01:51:00+00:00","observed_at":"2026-12-17T03:11:03.853Z","revision":0,"value":4.4}
+{"capture_seq":48,"feed":"usgs.quake.magnitude","key":"us7000u6rt","observed_at":"2026-12-17T10:27:46.068Z","revision":0,"value":4.7}
+{"capture_seq":48,"feed":"usgs.quake.magnitude","key":"us7000u6rk","observed_at":"2026-12-17T10:27:46.068Z","revision":0,"value":5}
+{"capture_seq":49,"feed":"nws.knyc.temperature_c","key":"2026-12-17T09:51:00+00:00","observed_at":"2026-12-17T10:27:46.178Z","revision":0,"value":2.8}
+{"capture_seq":50,"feed":"nws.nyc.high_f.final","key":"2026-12-16","observed_at":"2026-12-17T10:27:46.404Z","revision":0,"value":57}
+{"capture_seq":50,"feed":"nws.nyc.low_f.final","key":"2026-12-16","observed_at":"2026-12-17T10:27:46.404Z","revision":0,"value":37}
+{"capture_seq":51,"feed":"fedreg.executive_orders.signed","key":"2026","observed_at":"2026-12-17T10:27:46.527Z","revision":3,"value":74}
