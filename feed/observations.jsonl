@@ -189,3 +189,8 @@
 {"capture_seq":121,"feed":"nws.knyc.temperature_c","key":"2026-12-20T23:51:00+00:00","observed_at":"2026-12-21T00:40:23.934Z","revision":0,"value":5.6}
 {"capture_seq":122,"feed":"nws.nyc.high_f.preliminary","key":"2026-12-20","observed_at":"2026-12-21T00:40:24.101Z","revision":0,"value":43}
 {"capture_seq":122,"feed":"nws.nyc.low_f.preliminary","key":"2026-12-20","observed_at":"2026-12-21T00:40:24.101Z","revision":0,"value":30}
+{"capture_seq":124,"feed":"usgs.quake.magnitude","key":"us7000u7j0","observed_at":"2026-12-21T07:07:44.027Z","revision":0,"value":4.5}
+{"capture_seq":124,"feed":"usgs.quake.magnitude","key":"us7000u7ir","observed_at":"2026-12-21T07:07:44.027Z","revision":0,"value":4.9}
+{"capture_seq":125,"feed":"nws.knyc.temperature_c","key":"2026-12-21T05:51:00+00:00","observed_at":"2026-12-21T07:07:44.122Z","revision":0,"value":6.1}
+{"capture_seq":126,"feed":"nws.nyc.high_f.final","key":"2026-12-20","observed_at":"2026-12-21T07:07:44.262Z","revision":0,"value":44}
+{"capture_seq":126,"feed":"nws.nyc.low_f.final","key":"2026-12-20","observed_at":"2026-12-21T07:07:44.262Z","revision":0,"value":30}
