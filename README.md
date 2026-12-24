@@ -1,20 +1,26 @@
 # Feed status
 
-172 captures, 258 observations, 0 unparsed bodies.
+176 captures, 264 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 43 | 1 | 2026-12-24T07:19:23.834Z | HTTP 200, 855 bytes, 258 ms |
-| nws-knyc-observation | 43 | 0 | 2026-12-24T07:19:23.317Z | HTTP 200, 4959 bytes, 78 ms |
-| nws-nyc-climate-report | 43 | 0 | 2026-12-24T07:19:23.576Z | HTTP 200, 4733 bytes, 259 ms |
-| usgs-quakes-m45-day | 43 | 0 | 2026-12-24T07:19:23.239Z | HTTP 200, 10643 bytes, 63 ms |
+| fedreg-executive-orders-2026 | 44 | 1 | 2026-12-24T15:03:40.366Z | HTTP 200, 855 bytes, 135 ms |
+| nws-knyc-observation | 44 | 0 | 2026-12-24T15:03:40.047Z | HTTP 200, 5122 bytes, 141 ms |
+| nws-nyc-climate-report | 44 | 0 | 2026-12-24T15:03:40.231Z | HTTP 200, 4733 bytes, 185 ms |
+| usgs-quakes-m45-day | 44 | 0 | 2026-12-24T15:03:39.906Z | HTTP 200, 10741 bytes, 108 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.knyc.temperature_c | 2026-12-24T14:21:00+00:00 | 16.1 | 0 | 173 | 2026-12-24T15:03:40.047Z |
+| usgs.quake.magnitude | us7000u8a6 | 4.7 | 0 | 172 | 2026-12-24T15:03:39.906Z |
+| usgs.quake.magnitude | us7000u8ac | 4.5 | 0 | 172 | 2026-12-24T15:03:39.906Z |
+| usgs.quake.magnitude | us7000u8b6 | 5 | 0 | 172 | 2026-12-24T15:03:39.906Z |
+| usgs.quake.magnitude | us7000u8bi | 5.2 | 0 | 172 | 2026-12-24T15:03:39.906Z |
+| usgs.quake.magnitude | us7000u8bk | 5.3 | 0 | 172 | 2026-12-24T15:03:39.906Z |
 | nws.nyc.low_f.final | 2026-12-23 | 43 | 0 | 170 | 2026-12-24T07:19:23.576Z |
 | nws.nyc.high_f.final | 2026-12-23 | 62 | 0 | 170 | 2026-12-24T07:19:23.576Z |
 | nws.knyc.temperature_c | 2026-12-24T05:51:00+00:00 | 17.2 | 0 | 169 | 2026-12-24T07:19:23.317Z |
@@ -29,9 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | usgs.quake.magnitude | us7000u85u | 5.1 | 0 | 164 | 2026-12-24T00:46:14.350Z |
 | usgs.quake.magnitude | us7000u87a | 4.8 | 0 | 164 | 2026-12-24T00:46:14.350Z |
 | usgs.quake.magnitude | us7000u87h | 5 | 0 | 164 | 2026-12-24T00:46:14.350Z |
-| nws.knyc.temperature_c | 2026-12-23T18:51:00+00:00 | 16.7 | 0 | 161 | 2026-12-23T20:35:16.075Z |
-| usgs.quake.magnitude | us7000u82x | 4.5 | 0 | 160 | 2026-12-23T20:35:15.986Z |
-| usgs.quake.magnitude | us7000u837 | 5 | 0 | 160 | 2026-12-23T20:35:15.986Z |
-| usgs.quake.magnitude | us7000u83i | 4.9 | 0 | 160 | 2026-12-23T20:35:15.986Z |
-| usgs.quake.magnitude | us7000u83r | 5.3 | 0 | 160 | 2026-12-23T20:35:15.986Z |
-| nws.knyc.temperature_c | 2026-12-23T12:51:00+00:00 | 8.9 | 0 | 157 | 2026-12-23T14:49:42.923Z |
