@@ -1,20 +1,25 @@
 # Feed status
 
-204 captures, 293 observations, 0 unparsed bodies.
+208 captures, 298 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 51 | 1 | 2026-12-26T07:11:34.772Z | HTTP 200, 855 bytes, 219 ms |
-| nws-knyc-observation | 51 | 0 | 2026-12-26T07:11:34.386Z | HTTP 200, 4762 bytes, 92 ms |
-| nws-nyc-climate-report | 51 | 0 | 2026-12-26T07:11:34.554Z | HTTP 200, 4950 bytes, 168 ms |
-| usgs-quakes-m45-day | 51 | 0 | 2026-12-26T07:11:34.294Z | HTTP 200, 4491 bytes, 83 ms |
+| fedreg-executive-orders-2026 | 52 | 1 | 2026-12-26T14:25:12.566Z | HTTP 200, 855 bytes, 273 ms |
+| nws-knyc-observation | 52 | 0 | 2026-12-26T14:25:12.187Z | HTTP 200, 4741 bytes, 168 ms |
+| nws-nyc-climate-report | 52 | 0 | 2026-12-26T14:25:12.292Z | HTTP 200, 4950 bytes, 105 ms |
+| usgs-quakes-m45-day | 52 | 0 | 2026-12-26T14:25:12.019Z | HTTP 200, 5823 bytes, 107 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.knyc.temperature_c | 2026-12-26T13:51:00+00:00 | 2.2 | 0 | 205 | 2026-12-26T14:25:12.187Z |
+| usgs.quake.magnitude | us7000u8ly | 4.6 | 0 | 204 | 2026-12-26T14:25:12.019Z |
+| usgs.quake.magnitude | us7000u8mi | 4.9 | 0 | 204 | 2026-12-26T14:25:12.019Z |
+| usgs.quake.magnitude | us7000u8mn | 4.6 | 0 | 204 | 2026-12-26T14:25:12.019Z |
+| usgs.quake.magnitude | us7000u8mq | 5.1 | 0 | 204 | 2026-12-26T14:25:12.019Z |
 | nws.nyc.low_f.final | 2026-12-25 | 35 | 0 | 202 | 2026-12-26T07:11:34.554Z |
 | nws.nyc.high_f.final | 2026-12-25 | 55 | 0 | 202 | 2026-12-26T07:11:34.554Z |
 | nws.knyc.temperature_c | 2026-12-26T05:51:00+00:00 | 1.7 | 0 | 201 | 2026-12-26T07:11:34.386Z |
@@ -30,8 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | usgs.quake.magnitude | us7000u8fv | 5.1 | 0 | 188 | 2026-12-25T15:10:05.143Z |
 | usgs.quake.magnitude | us7000u8gw | 5 | 0 | 188 | 2026-12-25T15:10:05.143Z |
 | nws.nyc.low_f.final | 2026-12-24 | 55 | 0 | 186 | 2026-12-25T07:35:56.003Z |
-| nws.nyc.high_f.final | 2026-12-24 | 65 | 0 | 186 | 2026-12-25T07:35:56.003Z |
-| nws.knyc.temperature_c | 2026-12-25T06:29:00+00:00 | 10.6 | 0 | 185 | 2026-12-25T07:35:55.827Z |
-| usgs.quake.magnitude | us7000u8ek | 4.8 | 0 | 184 | 2026-12-25T07:35:55.771Z |
-| usgs.quake.magnitude | us7000u8ep | 4.5 | 0 | 184 | 2026-12-25T07:35:55.771Z |
-| nws.nyc.low_f.preliminary | 2026-12-24 | 59 | 0 | 182 | 2026-12-25T00:41:56.998Z |
