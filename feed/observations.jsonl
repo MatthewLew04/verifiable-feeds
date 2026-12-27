@@ -303,3 +303,4 @@
 {"capture_seq":213,"feed":"nws.knyc.temperature_c","key":"2026-12-26T20:51:00+00:00","observed_at":"2026-12-26T22:44:28.196Z","revision":0,"value":7.8}
 {"capture_seq":214,"feed":"nws.nyc.high_f.preliminary","key":"2026-12-26","observed_at":"2026-12-26T22:44:28.357Z","revision":0,"value":47}
 {"capture_seq":214,"feed":"nws.nyc.low_f.preliminary","key":"2026-12-26","observed_at":"2026-12-26T22:44:28.357Z","revision":0,"value":34}
+{"capture_seq":217,"feed":"nws.knyc.temperature_c","key":"2026-12-27T00:51:00+00:00","observed_at":"2026-12-27T02:27:47.310Z","revision":0,"value":7.8}
