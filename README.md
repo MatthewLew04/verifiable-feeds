@@ -1,20 +1,28 @@
 # Feed status
 
-276 captures, 387 observations, 0 unparsed bodies.
+280 captures, 395 observations, 0 unparsed bodies.
 
 Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, not this page.
 
 | Source | Captures | Failed | Last fetched (UTC) | Last result |
 |---|---|---|---|---|
-| fedreg-executive-orders-2026 | 69 | 1 | 2026-12-31T00:38:12.072Z | HTTP 200, 855 bytes, 208 ms |
-| nws-knyc-observation | 69 | 0 | 2026-12-31T00:38:11.513Z | HTTP 200, 4486 bytes, 60 ms |
-| nws-nyc-climate-report | 69 | 0 | 2026-12-31T00:38:11.864Z | HTTP 200, 4848 bytes, 351 ms |
-| usgs-quakes-m45-day | 69 | 0 | 2026-12-31T00:38:11.453Z | HTTP 200, 7972 bytes, 75 ms |
+| fedreg-executive-orders-2026 | 70 | 1 | 2026-12-31T07:53:07.829Z | HTTP 200, 855 bytes, 31 ms |
+| nws-knyc-observation | 70 | 0 | 2026-12-31T07:53:07.496Z | HTTP 200, 4416 bytes, 158 ms |
+| nws-nyc-climate-report | 70 | 0 | 2026-12-31T07:53:07.799Z | HTTP 200, 4806 bytes, 303 ms |
+| usgs-quakes-m45-day | 70 | 0 | 2026-12-31T07:53:07.338Z | HTTP 200, 9405 bytes, 15 ms |
 
 ## Latest observations
 
 | Feed | Key | Value | Revision | Capture | Observed (UTC) |
 |---|---|---|---|---|---|
+| nws.nyc.low_f.final | 2026-12-30 | 32 | 0 | 278 | 2026-12-31T07:53:07.799Z |
+| nws.nyc.high_f.final | 2026-12-30 | 44 | 0 | 278 | 2026-12-31T07:53:07.799Z |
+| nws.knyc.temperature_c | 2026-12-31T06:51:00+00:00 | 1.7 | 0 | 277 | 2026-12-31T07:53:07.496Z |
+| usgs.quake.magnitude | us7000u9hn | 4.6 | 0 | 276 | 2026-12-31T07:53:07.338Z |
+| usgs.quake.magnitude | us7000u9hu | 4.5 | 0 | 276 | 2026-12-31T07:53:07.338Z |
+| usgs.quake.magnitude | us7000u9hv | 6 | 0 | 276 | 2026-12-31T07:53:07.338Z |
+| usgs.quake.magnitude | us7000u9jb | 4.6 | 0 | 276 | 2026-12-31T07:53:07.338Z |
+| usgs.quake.magnitude | us7000u9k0 | 4.7 | 0 | 276 | 2026-12-31T07:53:07.338Z |
 | nws.nyc.low_f.preliminary | 2026-12-30 | 32 | 0 | 274 | 2026-12-31T00:38:11.864Z |
 | nws.nyc.high_f.preliminary | 2026-12-30 | 44 | 0 | 274 | 2026-12-31T00:38:11.864Z |
 | nws.knyc.temperature_c | 2026-12-30T22:51:00+00:00 | 4.4 | 0 | 273 | 2026-12-31T00:38:11.513Z |
@@ -27,11 +35,3 @@ Written by the snapshot pipeline. `vfeeds verify` checks the log and the feed, n
 | usgs.quake.magnitude | us7000u9d9 | 4.6 | 0 | 268 | 2026-12-30T19:24:42.497Z |
 | usgs.quake.magnitude | us7000u9df | 4.6 | 0 | 268 | 2026-12-30T19:24:42.497Z |
 | usgs.quake.magnitude | us7000u9ec | 4.8 | 0 | 268 | 2026-12-30T19:24:42.497Z |
-| nws.nyc.low_f.final | 2026-12-29 | 37 | 0 | 266 | 2026-12-30T11:45:36.924Z |
-| nws.nyc.high_f.final | 2026-12-29 | 45 | 0 | 266 | 2026-12-30T11:45:36.924Z |
-| nws.knyc.temperature_c | 2026-12-30T11:20:00+00:00 | missing at source | 0 | 265 | 2026-12-30T11:45:36.677Z |
-| usgs.quake.magnitude | us7000u9an | 5 | 0 | 264 | 2026-12-30T11:45:36.644Z |
-| usgs.quake.magnitude | us7000u9ay | 5.1 | 0 | 264 | 2026-12-30T11:45:36.644Z |
-| nws.knyc.temperature_c | 2026-12-30T02:51:00+00:00 | 4.4 | 0 | 261 | 2026-12-30T03:42:06.645Z |
-| usgs.quake.magnitude | us7000u99t | 4.9 | 0 | 260 | 2026-12-30T03:42:06.560Z |
-| usgs.quake.magnitude | us7000u9ah | 5.1 | 0 | 260 | 2026-12-30T03:42:06.560Z |
